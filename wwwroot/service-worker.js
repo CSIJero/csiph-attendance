@@ -11,7 +11,7 @@
  *   - Push handler renders a notification when the backend (via VAPID)
  *     pushes a payload to one of the registered subscriptions.
  */
-const CACHE_NAME = 'attendance-shell-v1';
+const CACHE_NAME = 'attendance-shell-v2';
 const SHELL = [
     '/',
     '/css/style.css',

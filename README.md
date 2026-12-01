@@ -7,6 +7,9 @@ Time** (UTC+8).
 
 ## Features
 
+The sign-in page, shared navigation, logos, and favicon use **HrTech** branding.
+The previous CSI logo text and header markup are preserved in source comments.
+
 - Cookie-based login / logout with PBKDF2 password hashes
 - `admin` and `employee` roles; admins can add new users
 - One-click **check-in / check-out** with daily attendance log

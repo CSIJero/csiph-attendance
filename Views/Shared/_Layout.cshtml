@@ -156,7 +156,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] – Attendance Monitoring</title>
-    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
     <!--
         Progressive Web App: registers a manifest so the dashboard can
@@ -285,9 +285,11 @@
                 <div class="sidebar-header">
                     <a class="brand-link"
                        asp-controller="Dashboard" asp-action="Index">
-                        <img src="~/images/logo-mark.svg" alt="CSI Interfusion" class="brand-logo" />
+                        @* <img src="~/images/logo-mark.svg" alt="CSI Interfusion" class="brand-logo" /> *@
+                        <img src="~/images/logo-mark.svg" asp-append-version="true" alt="HrTech" class="brand-logo" />
                         <span class="brand-text">
-                            <strong>CSI Interfusion</strong>
+                            @* <strong>CSI Interfusion</strong> *@
+                            <strong>HrTech</strong>
                             <small>Attendance Monitor</small>
                         </span>
                     </a>
@@ -467,9 +469,11 @@
             <div class="brand">
                 <a class="brand-link"
                    asp-controller="Account" asp-action="Login">
-                    <img src="~/images/logo-mark.svg" alt="CSI Interfusion" class="brand-logo" />
+                    @* <img src="~/images/logo-mark.svg" alt="CSI Interfusion" class="brand-logo" /> *@
+                    <img src="~/images/logo-mark.svg" asp-append-version="true" alt="HrTech" class="brand-logo" />
                     <span class="brand-text">
-                        <strong>CSI Interfusion</strong>
+                        @* <strong>CSI Interfusion</strong> *@
+                        <strong>HrTech</strong>
                         <small>Attendance Monitor</small>
                     </span>
                 </a>
