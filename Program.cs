@@ -228,6 +228,14 @@ builder.Services.AddHostedService<AttendanceMonitoring.Services.LeaveAccrualServ
 
 var app = builder.Build();
 
+if (!app.Environment.IsDevelopment() && !requireSecureCookie)
+{
+    app.Logger.LogWarning(
+        "HTTPS-only login cookies are disabled for temporary HTTP testing. "
+        + "Do not use real accounts over HTTP. Set AttendanceMonitoring__RequireSecureCookie=true "
+        + "after HTTPS is activated.");
+}
+
 // Wire the static UserClock helper to the HttpContextAccessor so that
 // formatters everywhere can read the viewer's browser timezone (set by
 // a small client-side bootstrap on every page) without each call site

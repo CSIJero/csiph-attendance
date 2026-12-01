@@ -7,6 +7,32 @@ the app running on Render. The repository is already set up with the
 
 ---
 
+## Temporary HTTP-only testing
+
+The production configuration temporarily sets
+`AttendanceMonitoring:RequireSecureCookie` to `false` so the login form can
+render on HTTP-only test hosting while HTTPS activation is pending. This uses
+`SameAsRequest` for both authentication and antiforgery cookies: cookies are
+still marked Secure on HTTPS, but HTTP is allowed.
+
+**Use disposable test accounts only.** HTTP does not encrypt passwords,
+session cookies, or employee data. This setting does not activate a certificate
+or make HTTP safe for production use. The application logs a warning at startup
+when this mode is active outside Development.
+
+Hosting environment variables override the configuration file. For an
+HTTP-only test deployment, ensure `AttendanceMonitoring__RequireSecureCookie`
+is not still set to `true`.
+
+After the hosting provider activates HTTPS:
+
+1. Verify the login page works over HTTPS.
+2. Set `AttendanceMonitoring__RequireSecureCookie=true` in the hosting
+   environment, or restore `RequireSecureCookie` to `true` in
+   `appsettings.Production.json`.
+3. Restart the website and enable the hosting provider's HTTPS redirect.
+4. Verify sign-in over HTTPS before using real accounts.
+
 ## 1. Install Git for Windows (one-time, if not already installed)
 
 ```powershell
