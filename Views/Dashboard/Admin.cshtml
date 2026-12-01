@@ -99,11 +99,9 @@
             }
             else
             {
-                <form method="post" asp-controller="Attendance" asp-action="CheckIn" class="inline selfie-form">
+                <form method="post" asp-controller="Attendance" asp-action="CheckIn" class="inline clock-in-form">
                     @Html.AntiForgeryToken()
-                    <input type="hidden" name="photo" value="" />
-                    <button type="button" class="btn btn-primary"
-                            data-selfie-trigger data-selfie-action="check-in">
+                    <button type="submit" class="btn btn-primary">
                         Check in
                     </button>
                 </form>

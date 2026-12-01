@@ -505,7 +505,9 @@
 
     @if (isAuthed)
     {
+        @* Clock-in no longer requires the camera modal.
         @await Html.PartialAsync("_SelfieModal")
+        *@
         <script src="~/js/app.js" asp-append-version="true"></script>
         <script src="~/vendor/face-api/face-api.js" asp-append-version="true"></script>
         <script src="~/js/selfie.js" asp-append-version="true"></script>

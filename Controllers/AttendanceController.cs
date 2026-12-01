@@ -534,24 +534,15 @@ public class AttendanceController : AppController
         [FromForm(Name = "lat")] double? lat = null,
         [FromForm(Name = "lng")] double? lng = null,
         [FromForm(Name = "accuracy")] double? accuracy = null,
-        [FromForm(Name = "face_descriptor")] string? faceDescriptor = null,
-        [FromForm(Name = "reference_descriptor")] string? referenceDescriptor = null,
-        [FromForm(Name = "face_verification")] string? faceVerification = null,
         [FromForm(Name = "activity_tag")] string? activityTag = null)
     {
         var me = await GetCurrentUserAsync();
         if (me is null) return Challenge();
 
         var safePhoto = SanitizePhoto(photo);
-        if (safePhoto is null)
+        if (!string.IsNullOrWhiteSpace(photo) && safePhoto is null)
         {
-            // Selfie is required — reject the request and bounce back to
-            // the dashboard with a clear error. The camera step happens
-            // client-side so this should only fire if the user bypassed
-            // the modal or the browser blocked the camera entirely.
-            TempData.Flash(
-                "A selfie photo is required to check in. Please allow camera access and try again.",
-                "error");
+            TempData.Flash("The selfie image is invalid or too large.", "danger");
             return RedirectToAction("Index", "Dashboard");
         }
 
@@ -698,83 +689,6 @@ public class AttendanceController : AppController
             }
         }
 
-        // ----- Face identity check -----------------------------------
-        if (!string.Equals(faceVerification, "face-match-v1", StringComparison.Ordinal)
-            || !FaceDescriptor.TryParse(faceDescriptor, out var capturedDescriptor))
-        {
-            TempData.Flash(
-                "Face verification was not completed. Make sure exactly one clear face is visible.",
-                "warning");
-            return RedirectToAction("Index", "Dashboard");
-        }
-
-        var hasEnrolledDescriptor = FaceDescriptor.TryParse(
-            me.FaceDescriptor,
-            out var enrolledDescriptor);
-        if (string.IsNullOrEmpty(me.FaceHash) || !hasEnrolledDescriptor)
-        {
-            var lastSelfie = await Db.Attendances
-                .Where(a => a.UserId == me.Id
-                    && a.CheckInPhoto != null
-                    && a.CheckInPhoto != "")
-                .OrderByDescending(a => a.CheckIn)
-                .Select(a => a.CheckInPhoto)
-                .FirstOrDefaultAsync();
-            var enrolledHash = FaceHash.Compute(lastSelfie);
-            if (enrolledHash is null)
-            {
-                TempData.Flash(
-                    "No usable previous selfie was found. Please enroll your face profile before checking in.",
-                    "warning");
-                return RedirectToAction("Index", "FaceEnroll");
-            }
-
-            if (!hasEnrolledDescriptor
-                && !FaceDescriptor.TryParse(referenceDescriptor, out enrolledDescriptor))
-            {
-                TempData.Flash(
-                    "Your previous selfie could not be converted into a face profile. Please enroll manually.",
-                    "warning");
-                return RedirectToAction("Index", "FaceEnroll");
-            }
-
-            me.FaceHash = enrolledHash;
-            me.FaceDescriptor = FaceDescriptor.Serialize(enrolledDescriptor);
-            me.FaceEnrolledAt = DateTime.UtcNow;
-            await Db.SaveChangesAsync();
-        }
-
-        var descriptorDistance = FaceDescriptor.Distance(
-            enrolledDescriptor,
-            capturedDescriptor);
-        if (descriptorDistance > FaceDescriptor.MaximumEuclideanDistance)
-        {
-            TempData.Flash(
-                "Face verification did not match your enrolled profile. Please retake the selfie or update your face profile.",
-                "error");
-            return RedirectToAction("Index", "Dashboard");
-        }
-
-        var newHash = FaceHash.Compute(safePhoto);
-        if (newHash is null)
-        {
-            TempData.Flash(
-                "The captured selfie could not be analysed. Please retake it in good lighting.",
-                "warning");
-            return RedirectToAction("Index", "Dashboard");
-        }
-
-        var faceDistance = FaceHash.DistanceAllowHorizontalMirror(
-            me.FaceHash,
-            newHash);
-        if (faceDistance > Constants.FaceMatchMaxDistance)
-        {
-            TempData.Flash(
-                "Face verification did not match your enrolled profile. Please retake the selfie or update your face profile.",
-                "error");
-            return RedirectToAction("Index", "Dashboard");
-        }
-
         // Normalise the activity tag — trim and cap at 64 chars, drop
         // empty strings so they don't pollute reports.
         var safeTag = string.IsNullOrWhiteSpace(activityTag)
@@ -792,8 +706,6 @@ public class AttendanceController : AppController
             CheckInAccuracy = accuracy,
             CheckInSiteId = checkInSiteId,
             ActivityTag = safeTag,
-            FaceMatchStatus = "Match",
-            FaceMatchDistance = faceDistance,
         });
         await Db.SaveChangesAsync();
 
@@ -808,9 +720,7 @@ public class AttendanceController : AppController
         var me = await GetCurrentUserAsync();
         if (me is null) return Challenge();
 
-        // Selfie capture is only required on check-in. On check-out the photo
-        // input is optional — if one is supplied we still sanitise and store it,
-        // but a missing photo is no longer an error.
+        // Photos are optional; validate and retain any supplied by older clients.
         var safePhoto = SanitizePhoto(photo);
         if (!string.IsNullOrWhiteSpace(photo) && safePhoto is null)
         {

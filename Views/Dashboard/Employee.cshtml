@@ -102,11 +102,9 @@
             @if (Model.Me?.IsSupport == true)
             {
                 <form method="post" asp-controller="Attendance" asp-action="CheckIn"
-                      class="inline selfie-form" style="margin-left:8px;">
+                      class="inline clock-in-form" style="margin-left:8px;">
                     @Html.AntiForgeryToken()
-                    <input type="hidden" name="photo" value="" />
-                    <button type="button" class="btn btn-primary"
-                            data-selfie-trigger data-selfie-action="check-in"
+                    <button type="submit" class="btn btn-primary"
                             title="Start another support session">
                         Check in again
                     </button>
@@ -119,11 +117,9 @@
                    grace window. Surface a second Check-in button so they can
                    clock in early for the upcoming shift. *@
                 <form method="post" asp-controller="Attendance" asp-action="CheckIn"
-                      class="inline selfie-form" style="margin-left:8px;">
+                      class="inline clock-in-form" style="margin-left:8px;">
                     @Html.AntiForgeryToken()
-                    <input type="hidden" name="photo" value="" />
-                    <button type="button" class="btn btn-primary"
-                            data-selfie-trigger data-selfie-action="check-in"
+                    <button type="submit" class="btn btn-primary"
                             title="Clock in early for your next shift">
                         Check in for next shift
                     </button>
@@ -135,9 +131,9 @@
         }
         else
         {
-            <form method="post" asp-controller="Attendance" asp-action="CheckIn" class="inline selfie-form">
+            <form method="post" asp-controller="Attendance" asp-action="CheckIn"
+                  class="inline clock-in-form">
                 @Html.AntiForgeryToken()
-                <input type="hidden" name="photo" value="" />
                 <select name="activity_tag" class="activity-tag-select" title="What will you focus on first?">
                     <option value="">— Activity tag (optional) —</option>
                     @foreach (var tag in AttendanceMonitoring.Models.Constants.ActivityTags)
@@ -145,8 +141,7 @@
                         <option value="@tag">@tag</option>
                     }
                 </select>
-                <button type="button" class="btn btn-primary"
-                        data-selfie-trigger data-selfie-action="check-in">
+                <button type="submit" class="btn btn-primary">
                     Check in
                 </button>
             </form>
@@ -156,12 +151,10 @@
                    on schedule. Surface a one-shot override so they can still
                    clock in early if it's genuinely needed — the schedule
                    variance will be flagged in the daily report. *@
-                <form method="post" asp-controller="Attendance" asp-action="CheckIn" class="inline selfie-form" style="margin-left:8px;">
+                <form method="post" asp-controller="Attendance" asp-action="CheckIn" class="inline clock-in-form" style="margin-left:8px;">
                     @Html.AntiForgeryToken()
-                    <input type="hidden" name="photo" value="" />
                     <input type="hidden" name="force" value="true" />
-                    <button type="button" class="btn btn-ghost"
-                            data-selfie-trigger data-selfie-action="check-in"
+                    <button type="submit" class="btn btn-ghost"
                             title="Clock in anyway, ignoring your schedule">
                         Clock in early anyway
                     </button>

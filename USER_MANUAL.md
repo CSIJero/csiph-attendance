@@ -22,7 +22,7 @@ Welcome! 👋 This guide walks you through the **CSI Interfusion Attendance Moni
    - [Your dashboard](#your-dashboard)
    - [Checking in and out](#checking-in-and-out)
    - [Taking a break or lunch](#taking-a-break-or-lunch)
-   - [Selfie capture](#selfie-capture)
+   - [Photos and face profiles](#selfie-capture)
    - [Viewing your attendance history](#viewing-your-attendance-history)
    - [Your schedule](#your-schedule)
    - [Filing a request](#filing-a-request)
@@ -45,7 +45,7 @@ Welcome! 👋 This guide walks you through the **CSI Interfusion Attendance Moni
 
 The Attendance Monitor lets your team:
 
-- **Clock in and out** with a one-click button (plus a quick selfie).
+- **Clock in and out** with a one-click button, without a camera or face verification.
 - See **who's online right now** thanks to a live heartbeat.
 - Track **late arrivals**, **early checkouts**, **breaks** and **lunches** automatically.
 - Submit **leave**, **shift change**, **add-time-entry** and **break/lunch reset** requests.
@@ -151,8 +151,8 @@ If your **next shift** begins within the grace window (e.g. crossing midnight), 
 **Check in:**
 
 1. Click **Check in** on the dashboard.
-2. The selfie modal opens — see [Selfie capture](#selfie-capture).
-3. After capturing, the system verifies you're within your scheduled window:
+2. The form submits directly without a selfie or face profile. Allow location access if prompted; onsite shifts still enforce configured location rules.
+3. The system verifies you're within your scheduled window:
    - Up to **15 minutes early** is allowed for regular shifts.
    - Support (24/7) users get a **60-minute** grace.
    - If you're earlier than that, a **"Clock in early anyway"** override may appear, and an admin will see the variance on the daily report.
@@ -161,7 +161,7 @@ If your **next shift** begins within the grace window (e.g. crossing midnight), 
 **Check out:**
 
 1. Click **Check out** on the dashboard.
-2. Take a check-out selfie.
+2. No camera or selfie is required.
 3. Your record is closed and total **hours rendered** is calculated.
 
 > **Heads-up:** the check-out button is blocked if you haven't met the required render hours (8h for Support, 9h for everyone else) — unless you have an approved **Early checkout** leave request for today.
@@ -175,18 +175,21 @@ While you're checked in, two extra buttons appear:
 
 Click again (**End break** / **End lunch**) when you're back. Run out for the day? File a **Break/lunch reset request** under **Requests** and your PM/admin can reset the counter.
 
-### Selfie capture
+<a id="selfie-capture"></a>
+### Photos and face profiles
 
-When you check in or out, a modal asks for a quick selfie:
+Clock-in no longer opens the camera or performs face verification:
 
-1. Allow camera access if prompted.
-2. The app checks there's actually a face in the frame (no lens-cap, no all-black photo).
-3. Click **Use this photo** to confirm, or **Retake** to try again.
-4. The photo is attached to your attendance record (visible only to you and to admins/PMs in your Business Unit).
+1. Click **Check in** to submit directly.
+2. No camera access or enrolled face profile is required.
+3. Onsite location checks still apply.
+4. Previously stored attendance photos remain available in attendance history.
+
+Historical selfie screen (no longer used for clock-in):
 
 ![Selfie capture modal](docs/images/19-selfie-modal.png)
 
-If your camera fails, the check itself is non-blocking — but you should still let your manager know.
+Face-profile management remains available separately, but enrollment is not required to clock in.
 
 ### Viewing your attendance history
 

@@ -20,7 +20,7 @@ public class Attendance
     /// JPEG selfie captured at check-in, stored as a data URL
     /// ("data:image/jpeg;base64,...") so it round-trips into &lt;img src&gt;
     /// untouched. Nullable so legacy rows (and check-ins where the camera
-    /// wasn't allowed) keep working.
+    /// wasn't required) keep working.
     /// </summary>
     public string? CheckInPhoto { get; set; }
 
@@ -56,7 +56,7 @@ public class Attendance
     /// <summary>
     /// Result of the face-match comparison against
     /// <see cref="User.FaceHash"/>: <c>"Match"</c>, <c>"Mismatch"</c>,
-    /// or <c>"NotEnrolled"</c>. Null = legacy row.
+    /// or <c>"NotEnrolled"</c>. Null = legacy row or clock-in without face verification.
     /// </summary>
     [MaxLength(16)]
     public string? FaceMatchStatus { get; set; }

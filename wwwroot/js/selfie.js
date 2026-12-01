@@ -1,4 +1,5 @@
-// Selfie capture flow for check-in / check-out forms.
+// Normal clock-in submission with location capture. The legacy camera flow
+// below remains inactive while _SelfieModal is commented out in the layout.
 //
 // Forms tagged with class "selfie-form" use a single shared modal in
 // _SelfieModal.cshtml. When the user clicks the form's [data-selfie-trigger]
@@ -7,6 +8,33 @@
 // (instead of fetch) keeps anti-forgery + flash messages working with no
 // changes on the server.
 (function () {
+    document.addEventListener("submit", async (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.matches(".clock-in-form")) return;
+
+        event.preventDefault();
+        if (form.dataset.submitting === "true") return;
+        if (form.dataset.noSchedule === "true") {
+            window.alert(
+                "You don't have a schedule for today. "
+                + "Please ask your administrator to add one before clocking in.");
+            return;
+        }
+
+        form.dataset.submitting = "true";
+        const buttons = Array.from(form.querySelectorAll('button[type="submit"]'));
+        for (const button of buttons) button.disabled = true;
+        try {
+            await attachGeolocation(form);
+            HTMLFormElement.prototype.submit.call(form);
+        } catch (error) {
+            console.error("Clock-in submission failed", error);
+            window.alert("Unable to submit your clock-in. Please try again.");
+            delete form.dataset.submitting;
+            for (const button of buttons) button.disabled = false;
+        }
+    });
+
     const modal = document.getElementById("selfie-modal");
     if (!modal) return;
 
@@ -373,7 +401,10 @@
                     setOrCreateHidden(form, "accuracy", String(Math.round(pos.coords.accuracy || 0)));
                     finalize();
                 },
-                () => finalize(),
+                (error) => {
+                    console.warn("Clock-in location unavailable", error);
+                    finalize();
+                },
                 { enableHighAccuracy: true, timeout: TIMEOUT_MS, maximumAge: 30000 }
             );
         });

@@ -13,6 +13,10 @@ The previous CSI logo text and header markup are preserved in source comments.
 - Cookie-based login / logout with PBKDF2 password hashes
 - `admin` and `employee` roles; admins can add new users
 - One-click **check-in / check-out** with daily attendance log
+- Clock-in submits normally without a camera, selfie, or face profile.
+  Schedule checks, location-based onsite rules, and duplicate-session checks
+  still apply. Face-profile management remains available separately; existing
+  photos and face-verification history are retained.
 - **Live "online" status** powered by client heartbeats (20 s interval, 60 s
   threshold)
 - Auto-refreshing admin dashboard with KPIs (online, offline, present today,
